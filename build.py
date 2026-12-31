@@ -74,9 +74,9 @@ def home(f, d, lang):
       f'<script>document.getElementById("copy").onclick=e=>navigator.clipboard.writeText("{MAIL}").then(()=>e.target.textContent="{d["copied"]}").catch(()=>{{}})</script>')
     page(f, d, f'{d["name"]} - {d["role"]}', d["desc"], (hero, main), lang, True)
 
-os.makedirs("docs", exist_ok=True); open("docs/.nojekyll", "w").close()
+os.makedirs("docs", exist_ok=True); open("docs/.nojekyll", "w").close(); open("docs/CNAME", "w").write(open("src/CNAME").read())
 home("index.html", RU, "ru"); home("en.html", EN, "en")
 for p in glob.glob("src/*.md"):
     s = os.path.basename(p)[:-3]; m, b = read(s)
     page(s + ".html", RU, m["title"], m["summary"], ("", f'<article class="art"><h1>{E_(m["title"])}</h1><p class="sum">{E_(m["summary"])}</p>{md(b)}<p style="margin-top:48px"><a href="index.html#texts">← Все статьи</a></p></article>'), "ru")
-print("Готово:", len(os.listdir("docs")) - 1, "страниц")
+print("Готово:", len(glob.glob("docs/*.html")), "страниц")
