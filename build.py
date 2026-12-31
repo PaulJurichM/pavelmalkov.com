@@ -19,6 +19,9 @@ def smap(d):
       + "".join(dot(100, y, C if i == 3 else L) + f'<text x="134" y="{y+9}">{E_(n[i])}</text>' for i, y in enumerate(ys)) + f'<text class="b" x="8" y="368" style="font-size:18px">{b}</text></svg>')
     return wide + tall
 
+def flow(d):
+    return '<ol class="flow">' + "".join(f'<li>{f"""<i class="loop"><span>{E_(d["flowback"])}</span></i>""" if i == 2 else ""}<b>{E_(a)}</b><span>{E_(t)}</span></li>' for i, (a, t) in enumerate(d["flow"])) + "</ol>"
+
 def inline(t):
     t = E_(t)
     t = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', t)
@@ -64,7 +67,7 @@ def read(slug):
     return dict(l.split(": ", 1) for l in h.strip().split("\n")), b
 
 def home(f, d, lang):
-    hero = f'<div class="hero"><div class="who"><div><h1>{d["name"]}</h1><p class="role">{d["role"]}</p><p class="lead">{d["lead"]}</p></div><img src="photo.jpg" width="640" height="640" alt="{d["name"]}"></div>{smap(d)}<p class="cap">{d["mapnote"]}</p></div>'
+    hero = f'<div class="hero"><div class="who"><div><h1>{d["name"]}</h1><p class="role">{d["role"]}</p><p class="lead">{d["lead"]}</p></div><img src="photo.jpg" width="640" height="640" alt="{d["name"]}"></div>{flow(d)}<p class="cap">{d["mapnote"]}</p></div>'
     li = lambda a: "<ul>" + "".join(f"<li>{E_(x)}</li>" for x in a) + "</ul>"; h = d["h"]
     jobs = "".join(f'<article class="job"><div><p class="when">{w}</p></div><div><h3>{t}</h3><p class="r">{r}</p><p>{s}</p><details{" open" if i == 0 else ""}><summary>{d["more"]}</summary>{li(p)}</details></div></article>' for i, (t, r, w, s, p) in enumerate(d["jobs"]))
     main = (f'<section id="about"><div class="in"><h2>{h["about"]}</h2><div class="two"><div>{"".join(f"<p>{p}</p>" for p in d["about"])}</div><div><h3>{d["doing"][0]}</h3>{li(d["doing"][1])}</div></div><dl>{"".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in d["facts"])}</dl></div></section>'

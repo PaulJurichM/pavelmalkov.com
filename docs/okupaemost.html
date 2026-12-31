@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>:root{color-scheme:light dark;--bg:light-dark(#fff,#08201d);--ink:light-dark(#10211f,#e8f0ea);--soft:light-dark(#48605c,#a9beb7);--rule:light-dark(#cfdad6,#24443f);--deep:#00463c;--signal:#e6f5c8;--coral:#ff6f59;--link:light-dark(#00594c,#cfe89a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}*{min-width:0}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
 a{color:var(--link);text-underline-offset:3px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0}h1{font-size:clamp(34px,5vw,52px);font-weight:700}h2{font-size:clamp(26px,3.4vw,36px);font-weight:700}h3{font-size:20px;font-weight:600}
@@ -16,7 +16,12 @@ h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0}h1{font-size:clamp(34px,5vw
 nav{display:flex;flex-wrap:wrap;gap:0 22px;padding-block:12px}nav a{padding-block:10px;text-decoration:none}nav a:hover{text-decoration:underline}nav a:first-child{font-weight:600}nav a.lang{margin-left:auto}
 .hero{padding-block:clamp(28px,5vw,60px) clamp(24px,4vw,44px)}.hero .role{font-size:21px;margin:12px 0 0;color:#fff}.hero .lead{max-width:58ch;margin:14px 0 0}
 .who{display:flex;justify-content:space-between;align-items:center;gap:24px 48px}.who img{width:clamp(180px,24vw,270px);height:auto;border-radius:50%;flex:none}
-.map{display:block;width:100%;height:auto;margin-top:36px}.map text{font:600 25px "Golos Text",sans-serif;fill:#fff}.map .b{font-weight:500;font-size:20px;fill:var(--coral)}.tall{display:none}.cap{font-size:15px;max-width:66ch;margin:14px 0 0}
+.map{display:block;width:100%;height:auto;margin-top:36px}.map text{font:600 25px "Golos Text",sans-serif;fill:#fff}.map .b{font-weight:500;font-size:20px;fill:var(--coral)}.tall{display:none}
+.flow{list-style:none;margin:84px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.flow li{position:relative;padding:42px 14px 0 0}
+.flow li::before{content:"";position:absolute;top:9px;left:13px;width:100%;height:8px;background:var(--signal)}.flow li:last-child::before{display:none}
+.flow li::after{content:"";position:absolute;top:0;left:0;width:26px;height:26px;border:7px solid var(--signal);border-radius:50%;background:var(--deep)}.flow li:nth-child(3)::after{border-color:var(--coral)}
+.flow b{display:block;color:#fff;font-size:18px;line-height:1.25;margin-bottom:6px}.flow li>span{display:block;font-size:15px;line-height:1.4}
+.loop{position:absolute;bottom:calc(100% + 5px);right:calc(100% - 16px);width:100%;height:30px;border:5px dashed var(--coral);border-bottom:0;border-radius:18px 18px 0 0}.loop span{position:absolute;bottom:100%;left:0;right:0;padding-bottom:6px;text-align:center;font-style:normal;font-weight:600;font-size:15px;color:var(--coral)}.cap{font-size:15px;max-width:66ch;margin:14px 0 0}
 section{padding-block:clamp(40px,6vw,76px)}section+section{border-top:1px solid var(--rule)}
 .two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 56px;margin-top:24px}.two p{margin:0 0 16px;max-width:64ch}.two ul{margin:12px 0 0;padding-left:20px}
 dl{margin:20px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:14px 32px;border-top:1px solid var(--rule);padding-top:22px}dt{font-weight:600}dd{margin:0;color:var(--soft)}
@@ -29,6 +34,7 @@ summary{cursor:pointer;padding-block:10px;color:var(--link);font-weight:600;widt
 .tag{margin:44px 0 -34px;font-size:15px;font-weight:600;color:var(--soft)}.table,pre{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}td,th{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--rule)}pre{font-size:14px;line-height:1.5;padding:18px;border:1px solid var(--rule)}code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}.mapbox{background:var(--deep);padding:4px 20px 22px;margin:28px 0}
 @media(max-width:700px){.who{flex-direction:column-reverse;align-items:flex-start}.who img{width:150px}.two,.job,dl{grid-template-columns:minmax(0,1fr)}dl{gap:4px}dd{margin-bottom:14px}.wide{display:none}.tall{display:block;max-width:340px;margin-top:24px}.end button{margin:12px 0 0;display:block}nav{gap:0 16px;font-size:16px}nav a.lang{margin-left:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:980px){.flow{display:block;margin-top:32px;padding-left:34px}.flow li{padding:0 0 24px 44px}.flow li:last-child{padding-bottom:0}.flow li::before{top:13px;left:9px;width:8px;height:100%}.loop{bottom:auto;right:auto;top:auto;left:-26px;bottom:calc(100% - 16px);width:22px;height:100%;border:5px dashed var(--coral);border-right:0;border-radius:18px 0 0 18px}.loop span{bottom:auto;top:50%;left:-34px;right:auto;padding:0;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);white-space:nowrap}}
 </style></head><body>
 <header class="top"><div class="in"><nav><a href="index.html">Павел Мальков</a><a href="index.html#about">Обо мне</a><a href="index.html#work">Опыт</a><a href="index.html#texts">Статьи</a><a href="index.html#contact">Контакты</a></nav></div></header>
 <main><article class="art"><h1>Как проверить, что ИИ-обвязка окупается</h1><p class="sum">«Кажется, стало быстрее» - не измерение. Методика пилота для обвязки архитектора и аналитика: контрольные задачи, показатели, полная стоимость и то, что стоит выбросить сразу.</p><p>Спросите любого, кто полгода настраивает агентов под свою работу, стало ли лучше. Ответ будет "да". Спросите, насколько и по сравнению с чем. Ответа не будет.</p>
