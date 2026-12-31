@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Two sets of agents on one project</title>
+<meta name="claude:search" content="The analysts and the architect each built an AI toolkit on their own. Where the two collided and how to separate them without a war over registries.">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="The analysts and the architect each built an AI toolkit on their own. Where the two collided and how to separate them without a war over registries.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://pavelmalkov.com/two-toolkits.html"><link rel="alternate" hreflang="en" href="https://pavelmalkov.com/two-toolkits.html"><link rel="alternate" hreflang="ru" href="https://pavelmalkov.com/ru/dva-paketa.html"><link rel="alternate" hreflang="x-default" href="https://pavelmalkov.com/two-toolkits.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2300463c'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23e6f5c8' stroke-width='5'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#08201d);--ink:light-dark(#10211f,#e8f0ea);--soft:light-dark(#48605c,#a9beb7);--rule:light-dark(#cfdad6,#24443f);--deep:#00463c;--signal:#e6f5c8;--coral:#ff6f59;--link:light-dark(#00594c,#cfe89a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}*{min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link);text-underline-offset:3px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0}h1{font-size:clamp(34px,5vw,52px);font-weight:700}h2{font-size:clamp(26px,3.4vw,36px);font-weight:700}h3{font-size:20px;font-weight:600}
+.in{max-width:1120px;margin:auto;padding-inline:max(5vw,18px)}
+.top{background:var(--deep);color:var(--signal)}.top a{color:inherit}
+nav{display:flex;flex-wrap:wrap;gap:0 22px;padding-block:12px}nav a{padding-block:10px;text-decoration:none}nav a:hover{text-decoration:underline}nav a:first-child{font-weight:600}nav a.lang{margin-left:auto}
+.hero{padding-block:clamp(28px,5vw,60px) clamp(24px,4vw,44px)}.hero .role{font-size:21px;margin:12px 0 0;color:#fff}.hero .lead{max-width:58ch;margin:14px 0 0}
+.who{display:flex;justify-content:space-between;align-items:center;gap:24px 48px}.who img{width:clamp(180px,24vw,270px);height:auto;border-radius:50%;flex:none}
+.map{display:block;width:100%;height:auto;margin-top:36px}.map text{font:600 25px "Golos Text",sans-serif;fill:#fff}.map .b{font-weight:500;font-size:20px;fill:var(--coral)}.tall{display:none}
+.flow{list-style:none;margin:84px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.2fr) minmax(0,1fr)}.flow li{position:relative;padding:42px 14px 0 0}
+.flow li::before{content:"";position:absolute;top:9px;left:13px;width:100%;height:8px;background:var(--signal)}.flow li:last-child::before{display:none}
+.flow li::after{content:"";position:absolute;top:0;left:0;width:26px;height:26px;border:7px solid var(--signal);border-radius:50%;background:var(--deep)}.flow li:nth-child(3)::after{border-color:var(--coral)}
+.flow b{display:block;color:#fff;font-size:17px;line-height:1.25;margin-bottom:6px}.flow li>span{display:block;font-size:15px;line-height:1.4}
+.loop{position:absolute;bottom:calc(100% + 5px);right:calc(100% - 16px);width:100%;height:30px;border:5px dashed var(--coral);border-bottom:0;border-radius:18px 18px 0 0}.loop span{position:absolute;bottom:100%;left:0;right:0;padding-bottom:6px;text-align:center;font-style:normal;font-weight:600;font-size:15px;color:var(--coral)}.cap{font-size:15px;max-width:66ch;margin:14px 0 0}
+section{padding-block:clamp(40px,6vw,76px)}section+section{border-top:1px solid var(--rule)}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 56px;margin-top:24px}.two p{margin:0 0 16px;max-width:64ch}.two ul{margin:12px 0 0;padding-left:20px}
+dl{margin:20px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:14px 32px;border-top:1px solid var(--rule);padding-top:22px}dt{font-weight:600}dd{margin:0;color:var(--soft)}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:6px 40px;padding-block:26px;border-bottom:1px solid var(--rule)}.job .when,.job .r{margin:0;color:var(--soft);font-size:16px}.job .r{margin-top:4px}.job div>p{margin:8px 0}.job ul{margin:10px 0 0;padding-left:20px}.job li{margin-bottom:5px}
+summary{cursor:pointer;padding-block:10px;color:var(--link);font-weight:600;width:fit-content}
+.old{list-style:none;padding:0;margin:14px 0 0}.old li{display:flex;flex-wrap:wrap;gap:0 14px;padding-block:6px}.old span{color:var(--soft)}
+.texts{list-style:none;padding:0;margin:20px 0 0}.texts a{display:block;padding:18px 0;border-top:1px solid var(--rule);text-decoration:none;color:inherit}.texts b{display:block;font-size:20px;line-height:1.3;font-weight:600;color:var(--link)}.texts a:hover b{text-decoration:underline}.texts span{color:var(--soft)}
+.end{background:var(--deep);color:var(--signal);border:0!important}.end a{color:#fff;font-size:20px}.end p{max-width:56ch}.end button{font:600 16px "Golos Text",sans-serif;min-height:44px;padding:0 18px;margin-left:12px;border:0;border-radius:4px;background:var(--signal);color:var(--deep);cursor:pointer}
+.art{max-width:760px;margin:auto;padding:clamp(28px,5vw,56px) max(5vw,18px) 72px}.art h1{font-size:clamp(30px,4.6vw,44px)}.art h2{margin:44px 0 14px;font-size:27px}.art h3{margin:30px 0 8px}.art .sum{font-size:20px;color:var(--soft);line-height:1.45;margin:18px 0 32px}.art li{margin-bottom:7px}
+.tag{margin:44px 0 -34px;font-size:15px;font-weight:600;color:var(--soft)}.table,pre{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}td,th{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--rule)}pre{font-size:14px;line-height:1.5;padding:18px;border:1px solid var(--rule)}code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}.mapbox{background:var(--deep);padding:4px 20px 22px;margin:28px 0}
+@media(max-width:700px){.who{flex-direction:column-reverse;align-items:flex-start}.who img{width:150px}.two,.job,dl{grid-template-columns:minmax(0,1fr)}dl{gap:4px}dd{margin-bottom:14px}.wide{display:none}.tall{display:block;max-width:340px;margin-top:24px}.end button{margin:12px 0 0;display:block}nav{gap:0 16px;font-size:16px}nav a.lang{margin-left:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:980px){.flow{display:block;margin-top:32px;padding-left:34px}.flow li{padding:0 0 24px 44px}.flow li:last-child{padding-bottom:0}.flow li::before{top:13px;left:9px;width:8px;height:100%}.loop{bottom:auto;right:auto;top:auto;left:-26px;bottom:calc(100% - 16px);width:22px;height:100%;border:5px dashed var(--coral);border-right:0;border-radius:18px 0 0 18px}.loop span{bottom:auto;top:50%;left:-34px;right:auto;padding:0;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);white-space:nowrap}}
+</style></head><body>
+<header class="top"><div class="in"><nav><a href="index.html">Pavel Malkov</a><a href="index.html#about">About</a><a href="index.html#work">Experience</a><a href="index.html#texts">Writing</a><a href="index.html#contact">Contact</a><a class="lang" lang="ru" href="ru/dva-paketa.html">Русский</a></nav></div></header>
+<main><article class="art"><h1>Two sets of agents on one project</h1><p class="sum">The analysts and the architect each built an AI toolkit on their own. Where the two collided and how to separate them without a war over registries.</p><p>Two AI toolkits live on one project at the same time. The analysts built theirs: agents take a spec from concept to grooming. The architect built his: decisions, checks against the code, watching over operations, technical debt. Each is sensible. Together they begin to conflict quietly, and nobody notices, because the conflict is not between people but between instructions.</p>
+<p>I noticed it when I moved both sets into a common library and put them side by side. There were ten conflicts. None of them was obvious from inside one set.</p>
+<h2>The border runs along the source of truth</h2>
+<p>First you need to see who is responsible for what. Not by role and not by stage, but by what the result is compared with.</p>
+<div class="table"><table><tr><th></th><th>Analyst package</th><th>Architect package</th></tr><tr><td>Question</td><td>what the system must do and how</td><td>how the system is built and whether reality matches the description</td></tr><tr><td>Result</td><td>a set of specs: use cases, UI, contracts, data model</td><td>an architecture decision, findings of the check, technical debt</td></tr><tr><td>Mode</td><td>step by step, the analyst approves every step</td><td>autonomous within the task, forks go to a person</td></tr><tr><td>Compares</td><td>documents with each other and with the registries</td><td>documents with the code, database schema, API and operations</td></tr></table></div>
+<p>The analysts answer for documents that agree with each other. The architect answers for documents that agree with the system. Almost all the conflicts turned out to be violations of this border.</p>
+<h2>Three conflicts worth knowing</h2>
+<h3>Registries with two owners</h3>
+<p>Both sets rely on the component registry, the API standard and the registries of error codes and resources. The analyst set had a rule: the agent adds a new error code to the registry itself after the analyst confirms it. In the architect set the same registries belonged to the architect.</p>
+<p>The analyst's confirmation solves nothing here. The analyst confirms that the spec needs the code. The analyst does not check whether the range is taken or whether the new resource duplicates one in a neighbouring service. Two agents, each with the honest consent of its own person, will bring the registry within a month to a state nobody trusts.</p>
+<p>The rule: every registry has one owner, written down in the project profile. Everyone else proposes a change instead of writing. The analysts' agent finds a new error code, the analyst confirms that it is needed, the owner of the registry adds it. One step slower, but the registry remains a registry.</p>
+<h3>The reviewer who made decisions</h3>
+<p>The analyst set has an agent called Guardian, the reviewing architect. Its job is to check the architecture of a spec. But its description had another output: solution options at "gold, silver and bronze" levels and a log of architecture decisions.</p>
+<p>So architecture decisions were recorded in two places: in the Guardian's log inside the spec and in the architect's own records. After six months such logs diverge, and nobody knows which one is in force.</p>
+<p>The rule: the Guardian does not record decisions. It finds an architecture question, words the options and passes the question to the architect. The decision is one record in the architecture repository, and the spec refers to its number. The Guardian checks that the reference exists and the decision has been made.</p>
+<p>Inside one set the old version made sense: there was simply no other place for decisions. The conflict appears only when a second package turns up next to it.</p>
+<h3>Self-learning without a check</h3>
+<p>The analyst set has an agent called Evolution. It collects the analysts' feedback and edits the prompts of the skills itself. The architect's description has a requirement: a changed skill is checked on control tasks before and after.</p>
+<p>An automatic prompt edit after one remark can fix one case and quietly break several others. You can learn this only by running the skill on tasks where the answer is known in advance.</p>
+<p>The rule: self-learning proposes an edit but does not apply it. The edit goes through control examples and needs the package owner's confirmation. The feedback log stays. It is the best source of ideas for improving skills, just not a source of automatic changes.</p>
+<h2>How the packages exchange results</h2>
+<p>A handover between the packages is a file or a tracker record in a fixed format. An agreement in a chat does not count.</p>
+<pre><code>Analyst package                             Architect package
+
+use case approved ------------------------&gt;  check against code and schema
+spec is reworked           &lt;-- finding ----+
+
+Guardian: architecture question ----------&gt;  decision is prepared
+spec refers to it          &lt;-- decision ---+
+
+proposed registry change -----------------&gt;  owner applies it
+new registry version       &lt;---------------+</code></pre>
+<p>There are three formats: an architecture question, a proposed registry change and a finding of the check. A finding looks like this:</p>
+<pre><code>Finding 12. Request status in the contract does not match the schema
+Severity: MAJOR
+Claim: contract, "Response" section, version 3 - field status, 4 values
+Fact: migration in the service repository - 5 values, including CANCELLED
+Fact status: confirmed
+Action: correct the spec</code></pre>
+<p>One important detail: the architect package does not edit specs. The finding goes back to the analyst, and the analyst package makes the correction with all its own checkpoints. Otherwise the fix goes around the very process the checkpoints exist for.</p>
+<h2>The other seven</h2>
+<p>The other conflicts are smaller but of the same kind:</p>
+<ul><li>two severity scales for remarks, now merged into one: BLOCKER, MAJOR, MINOR;</li><li>two checks: comparing artifacts with each other stays with the analysts, comparing with code and schema stays with the architect, and the second does not repeat the first;</li><li>two reviewing roles ask almost the same thing: "is this enough to implement?";</li><li>colour marking of changes in the spec against the rule "history lives in the repository, not in the text": allowed until approval, removed after it;</li><li>overlapping numbers: agents 10-70, FR requirements, goals, mechanisms;</li><li>the statement "the agent cannot see the wiki and the tracker", true in one environment and false in another;</li><li>registries stored in two places.</li></ul>
+<h2>What the agreement does not solve</h2>
+<p>It does not say who owns the registries on a project without an architect. My suggestion is the lead analyst, but this has not been tested.</p>
+<p>It does not say where the exchange should live, in the tracker or in files. That depends on whether the agents are integrated with the tracker.</p>
+<p>And it has not been tested on a live exchange. The agreement comes from comparing two sets, not from a month of them working together. How well it survives reality will be seen on the first project where both packages run from day one.</p>
+<p>How the library that holds both packages is built is described in the article about <a href="portable-pipelines.html">portable pipelines</a>.</p><p style="margin-top:48px"><a href="index.html#texts">← All articles</a></p></article></main></body></html>

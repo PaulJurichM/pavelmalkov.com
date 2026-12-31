@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Два набора агентов на одном проекте</title>
+<meta name="claude:search" content="Аналитики и архитектор завели себе ИИ-обвязку независимо друг от друга. Где они столкнулись и как развести их без войны за справочники.">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Аналитики и архитектор завели себе ИИ-обвязку независимо друг от друга. Где они столкнулись и как развести их без войны за справочники.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://pavelmalkov.com/ru/dva-paketa.html"><link rel="alternate" hreflang="en" href="https://pavelmalkov.com/two-toolkits.html"><link rel="alternate" hreflang="ru" href="https://pavelmalkov.com/ru/dva-paketa.html"><link rel="alternate" hreflang="x-default" href="https://pavelmalkov.com/two-toolkits.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2300463c'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23e6f5c8' stroke-width='5'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#08201d);--ink:light-dark(#10211f,#e8f0ea);--soft:light-dark(#48605c,#a9beb7);--rule:light-dark(#cfdad6,#24443f);--deep:#00463c;--signal:#e6f5c8;--coral:#ff6f59;--link:light-dark(#00594c,#cfe89a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}*{min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link);text-underline-offset:3px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0}h1{font-size:clamp(34px,5vw,52px);font-weight:700}h2{font-size:clamp(26px,3.4vw,36px);font-weight:700}h3{font-size:20px;font-weight:600}
+.in{max-width:1120px;margin:auto;padding-inline:max(5vw,18px)}
+.top{background:var(--deep);color:var(--signal)}.top a{color:inherit}
+nav{display:flex;flex-wrap:wrap;gap:0 22px;padding-block:12px}nav a{padding-block:10px;text-decoration:none}nav a:hover{text-decoration:underline}nav a:first-child{font-weight:600}nav a.lang{margin-left:auto}
+.hero{padding-block:clamp(28px,5vw,60px) clamp(24px,4vw,44px)}.hero .role{font-size:21px;margin:12px 0 0;color:#fff}.hero .lead{max-width:58ch;margin:14px 0 0}
+.who{display:flex;justify-content:space-between;align-items:center;gap:24px 48px}.who img{width:clamp(180px,24vw,270px);height:auto;border-radius:50%;flex:none}
+.map{display:block;width:100%;height:auto;margin-top:36px}.map text{font:600 25px "Golos Text",sans-serif;fill:#fff}.map .b{font-weight:500;font-size:20px;fill:var(--coral)}.tall{display:none}
+.flow{list-style:none;margin:84px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.2fr) minmax(0,1fr)}.flow li{position:relative;padding:42px 14px 0 0}
+.flow li::before{content:"";position:absolute;top:9px;left:13px;width:100%;height:8px;background:var(--signal)}.flow li:last-child::before{display:none}
+.flow li::after{content:"";position:absolute;top:0;left:0;width:26px;height:26px;border:7px solid var(--signal);border-radius:50%;background:var(--deep)}.flow li:nth-child(3)::after{border-color:var(--coral)}
+.flow b{display:block;color:#fff;font-size:17px;line-height:1.25;margin-bottom:6px}.flow li>span{display:block;font-size:15px;line-height:1.4}
+.loop{position:absolute;bottom:calc(100% + 5px);right:calc(100% - 16px);width:100%;height:30px;border:5px dashed var(--coral);border-bottom:0;border-radius:18px 18px 0 0}.loop span{position:absolute;bottom:100%;left:0;right:0;padding-bottom:6px;text-align:center;font-style:normal;font-weight:600;font-size:15px;color:var(--coral)}.cap{font-size:15px;max-width:66ch;margin:14px 0 0}
+section{padding-block:clamp(40px,6vw,76px)}section+section{border-top:1px solid var(--rule)}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 56px;margin-top:24px}.two p{margin:0 0 16px;max-width:64ch}.two ul{margin:12px 0 0;padding-left:20px}
+dl{margin:20px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:14px 32px;border-top:1px solid var(--rule);padding-top:22px}dt{font-weight:600}dd{margin:0;color:var(--soft)}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:6px 40px;padding-block:26px;border-bottom:1px solid var(--rule)}.job .when,.job .r{margin:0;color:var(--soft);font-size:16px}.job .r{margin-top:4px}.job div>p{margin:8px 0}.job ul{margin:10px 0 0;padding-left:20px}.job li{margin-bottom:5px}
+summary{cursor:pointer;padding-block:10px;color:var(--link);font-weight:600;width:fit-content}
+.old{list-style:none;padding:0;margin:14px 0 0}.old li{display:flex;flex-wrap:wrap;gap:0 14px;padding-block:6px}.old span{color:var(--soft)}
+.texts{list-style:none;padding:0;margin:20px 0 0}.texts a{display:block;padding:18px 0;border-top:1px solid var(--rule);text-decoration:none;color:inherit}.texts b{display:block;font-size:20px;line-height:1.3;font-weight:600;color:var(--link)}.texts a:hover b{text-decoration:underline}.texts span{color:var(--soft)}
+.end{background:var(--deep);color:var(--signal);border:0!important}.end a{color:#fff;font-size:20px}.end p{max-width:56ch}.end button{font:600 16px "Golos Text",sans-serif;min-height:44px;padding:0 18px;margin-left:12px;border:0;border-radius:4px;background:var(--signal);color:var(--deep);cursor:pointer}
+.art{max-width:760px;margin:auto;padding:clamp(28px,5vw,56px) max(5vw,18px) 72px}.art h1{font-size:clamp(30px,4.6vw,44px)}.art h2{margin:44px 0 14px;font-size:27px}.art h3{margin:30px 0 8px}.art .sum{font-size:20px;color:var(--soft);line-height:1.45;margin:18px 0 32px}.art li{margin-bottom:7px}
+.tag{margin:44px 0 -34px;font-size:15px;font-weight:600;color:var(--soft)}.table,pre{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}td,th{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--rule)}pre{font-size:14px;line-height:1.5;padding:18px;border:1px solid var(--rule)}code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}.mapbox{background:var(--deep);padding:4px 20px 22px;margin:28px 0}
+@media(max-width:700px){.who{flex-direction:column-reverse;align-items:flex-start}.who img{width:150px}.two,.job,dl{grid-template-columns:minmax(0,1fr)}dl{gap:4px}dd{margin-bottom:14px}.wide{display:none}.tall{display:block;max-width:340px;margin-top:24px}.end button{margin:12px 0 0;display:block}nav{gap:0 16px;font-size:16px}nav a.lang{margin-left:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:980px){.flow{display:block;margin-top:32px;padding-left:34px}.flow li{padding:0 0 24px 44px}.flow li:last-child{padding-bottom:0}.flow li::before{top:13px;left:9px;width:8px;height:100%}.loop{bottom:auto;right:auto;top:auto;left:-26px;bottom:calc(100% - 16px);width:22px;height:100%;border:5px dashed var(--coral);border-right:0;border-radius:18px 0 0 18px}.loop span{bottom:auto;top:50%;left:-34px;right:auto;padding:0;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);white-space:nowrap}}
+</style></head><body>
+<header class="top"><div class="in"><nav><a href="index.html">Павел Мальков</a><a href="index.html#about">Обо мне</a><a href="index.html#work">Опыт</a><a href="index.html#texts">Статьи</a><a href="index.html#contact">Контакты</a><a class="lang" lang="en" href="../two-toolkits.html">English</a></nav></div></header>
+<main><article class="art"><h1>Два набора агентов на одном проекте</h1><p class="sum">Аналитики и архитектор завели себе ИИ-обвязку независимо друг от друга. Где они столкнулись и как развести их без войны за справочники.</p><p>На проекте одновременно живут две ИИ-обвязки. Аналитики собрали свою: агенты ведут постановку от концепции до груминга. Архитектор собрал свою: решения, сверка с кодом, надзор за эксплуатацией, техдолг. Каждая сделана разумно. Вместе они начинают тихо конфликтовать, и никто этого не замечает, потому что конфликт происходит не между людьми, а между инструкциями.</p>
+<p>Я заметил это, когда переносил оба набора в общую библиотеку и положил их рядом. Конфликтов набралось десять. Ни один не был очевиден изнутри одного набора.</p>
+<h2>Граница по источнику правды</h2>
+<p>Сначала надо понять, кто за что отвечает. Не по ролям и не по этапам, а по тому, с чем сверяется результат.</p>
+<div class="table"><table><tr><th></th><th>Аналитический пакет</th><th>Архитектурный пакет</th></tr><tr><td>Вопрос</td><td>что и как должна делать система</td><td>как система устроена и соответствует ли реальность описанию</td></tr><tr><td>Результат</td><td>пакет постановки: UC, UI, контракты, модель данных</td><td>архитектурное решение, находки сверки, техдолг</td></tr><tr><td>Режим</td><td>пошагово, с одобрением аналитика на каждом шаге</td><td>автономно в границах задачи, развилки - человеку</td></tr><tr><td>Сверяет</td><td>документы между собой и со справочниками</td><td>документы с кодом, схемой БД, API, эксплуатацией</td></tr></table></div>
+<p>Аналитики отвечают за согласованность документов. Архитектор отвечает за их соответствие системе. Почти все конфликты оказались нарушением этой границы.</p>
+<h2>Три конфликта, которые стоит знать</h2>
+<h3>Справочники с двумя хозяевами</h3>
+<p>Оба набора опираются на реестр компонентов, стандарт API, реестры кодов ошибок и ресурсов. В аналитическом наборе было правило: агент сам добавляет новый код ошибки в реестр после подтверждения аналитика. В архитектурном те же справочники считались зоной архитектора.</p>
+<p>Подтверждение аналитика здесь ничего не решает. Аналитик подтверждает, что код нужен его постановке. Он не проверяет, не занят ли диапазон, не дублирует ли новый ресурс существующий в соседнем сервисе. Два агента, каждый с добросовестным согласием своего человека, за месяц приводят реестр в состояние, которому никто не доверяет.</p>
+<p>Правило: у каждого справочника один владелец, он записан в профиле проекта. Невладелец не пишет, а оформляет предложение изменения. Агент аналитиков обнаружил новый код ошибки, аналитик подтвердил, что код нужен, владелец справочника внес. Медленнее на один шаг, зато реестр остается реестром.</p>
+<h3>Ревьюер, который принимал решения</h3>
+<p>В аналитическом наборе есть агент Страж, архитектор-ревьюер. Его задача - архитектурная проверка постановки. Но в описании у него был и другой выход: варианты решения уровней "золото, серебро, бронза" и журнал архитектурных решений.</p>
+<p>То есть архитектурные решения фиксировались в двух местах: в журнале Стража внутри постановки и в записях решений архитектора. Через полгода такие журналы расходятся, и непонятно, какой из них действующий.</p>
+<p>Правило: Страж решений не фиксирует. Он находит архитектурный вопрос, формулирует варианты и передает вопрос архитектору. Решение оформляется одной записью в архитектурном хранилище, постановка ссылается на ее номер. Страж проверяет, что ссылка есть и решение принято.</p>
+<p>Внутри одного набора прежний вариант был разумен: другого места для решений там просто не было. Конфликт появляется, только когда рядом возникает второй пакет.</p>
+<h3>Самообучение без проверки</h3>
+<p>В аналитическом наборе есть агент Эволюция: собирает фидбек аналитиков и сам правит промпты скиллов. В архитектурном описании есть требование: изменение скилла проверяется на контрольных задачах до и после.</p>
+<p>Автоматическая правка промпта по одному замечанию может починить один случай и незаметно испортить несколько других. Узнать об этом можно, только прогнав скилл на задачах, где ответ известен заранее.</p>
+<p>Правило: самообучение предлагает правку, но не применяет ее. Правка проходит контрольные примеры и подтверждение владельца пакета. Журнал фидбека остается: это лучший источник идей для улучшения скиллов, просто не источник автоматических изменений.</p>
+<h2>Как пакеты обмениваются результатами</h2>
+<p>Передача между пакетами - это файл или запись в трекере фиксированного формата. Договоренность в чате передачей не считается.</p>
+<pre><code>Аналитический пакет                         Архитектурный пакет
+
+UC согласован ----------------------------&gt;  сверка с кодом и схемой
+постановка дорабатывается  &lt;-- находка ----+
+
+Страж: архитектурный вопрос --------------&gt;  подготовка решения
+постановка ссылается       &lt;-- решение ----+
+
+предложение к справочнику ----------------&gt;  владелец вносит
+новая версия справочника   &lt;---------------+</code></pre>
+<p>Форматов три: архитектурный вопрос, предложение изменения справочника, находка сверки. Находка выглядит так:</p>
+<pre><code>Находка 12. Статус заявки в контракте не совпадает со схемой
+Критичность: MAJOR
+Утверждение: контракт, раздел "Ответ", версия 3 - поле status, 4 значения
+Факт: миграция в репозитории сервиса - 5 значений, есть CANCELLED
+Статус факта: подтвержден
+Что сделать: правка постановки</code></pre>
+<p>Важная деталь: архитектурный пакет не правит постановки. Находка возвращается аналитику, и правку делает аналитический пакет со всеми своими точками контроля. Иначе исправление обходит процесс, ради которого точки контроля и существуют.</p>
+<h2>Остальные семь</h2>
+<p>Остальные конфликты мельче, но из той же породы:</p>
+<ul><li>две шкалы критичности замечаний - свели в одну: BLOCKER, MAJOR, MINOR;</li><li>две сверки - кросс-артефактная остается у аналитиков, сверка с кодом и схемой у архитектора, и вторая не повторяет первую;</li><li>две проверяющие роли спрашивают почти одно и то же: "хватит ли этого для реализации";</li><li>выделение изменений цветом в постановке против правила "история в хранилище, а не в тексте" - разрешили до согласования, снимается после;</li><li>пересечение номеров: агенты 10-70, требования FR, цели, механизмы;</li><li>утверждение "агент не видит wiki и трекер", верное для одной среды и неверное для другой;</li><li>справочники лежали в двух местах.</li></ul>
+<h2>Чего договор не решает</h2>
+<p>Он не решает, кто владелец справочников на проекте, где архитектора нет. Предложение - лид аналитики, но это не проверено.</p>
+<p>Он не решает, где жить обмену: в трекере или файлами. Зависит от того, есть ли у агентов интеграция с трекером.</p>
+<p>И он не проверен на живом обмене. Договор написан по результатам сравнения двух наборов, а не по месяцу их совместной работы. Насколько он выдерживает реальность, покажет первый проект, где оба пакета запущены с первого дня.</p>
+<p>Как устроена сама библиотека, в которую вошли оба пакета, - в <a href="konveyery.html">статье о переносимых конвейерах</a>.</p><p style="margin-top:48px"><a href="index.html#texts">← Все статьи</a></p></article></main></body></html>

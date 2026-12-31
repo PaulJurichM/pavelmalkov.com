@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Семь ролей: кто что проверяет</title>
+<meta name="claude:search" content="Какой класс ошибок ловит каждая роль и что она возвращает на доработку.">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Какой класс ошибок ловит каждая роль и что она возвращает на доработку.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://pavelmalkov.com/ru/roli.html"><link rel="alternate" hreflang="en" href="https://pavelmalkov.com/roles.html"><link rel="alternate" hreflang="ru" href="https://pavelmalkov.com/ru/roli.html"><link rel="alternate" hreflang="x-default" href="https://pavelmalkov.com/roles.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2300463c'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23e6f5c8' stroke-width='5'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#08201d);--ink:light-dark(#10211f,#e8f0ea);--soft:light-dark(#48605c,#a9beb7);--rule:light-dark(#cfdad6,#24443f);--deep:#00463c;--signal:#e6f5c8;--coral:#ff6f59;--link:light-dark(#00594c,#cfe89a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}*{min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link);text-underline-offset:3px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0}h1{font-size:clamp(34px,5vw,52px);font-weight:700}h2{font-size:clamp(26px,3.4vw,36px);font-weight:700}h3{font-size:20px;font-weight:600}
+.in{max-width:1120px;margin:auto;padding-inline:max(5vw,18px)}
+.top{background:var(--deep);color:var(--signal)}.top a{color:inherit}
+nav{display:flex;flex-wrap:wrap;gap:0 22px;padding-block:12px}nav a{padding-block:10px;text-decoration:none}nav a:hover{text-decoration:underline}nav a:first-child{font-weight:600}nav a.lang{margin-left:auto}
+.hero{padding-block:clamp(28px,5vw,60px) clamp(24px,4vw,44px)}.hero .role{font-size:21px;margin:12px 0 0;color:#fff}.hero .lead{max-width:58ch;margin:14px 0 0}
+.who{display:flex;justify-content:space-between;align-items:center;gap:24px 48px}.who img{width:clamp(180px,24vw,270px);height:auto;border-radius:50%;flex:none}
+.map{display:block;width:100%;height:auto;margin-top:36px}.map text{font:600 25px "Golos Text",sans-serif;fill:#fff}.map .b{font-weight:500;font-size:20px;fill:var(--coral)}.tall{display:none}
+.flow{list-style:none;margin:84px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.2fr) minmax(0,1fr)}.flow li{position:relative;padding:42px 14px 0 0}
+.flow li::before{content:"";position:absolute;top:9px;left:13px;width:100%;height:8px;background:var(--signal)}.flow li:last-child::before{display:none}
+.flow li::after{content:"";position:absolute;top:0;left:0;width:26px;height:26px;border:7px solid var(--signal);border-radius:50%;background:var(--deep)}.flow li:nth-child(3)::after{border-color:var(--coral)}
+.flow b{display:block;color:#fff;font-size:17px;line-height:1.25;margin-bottom:6px}.flow li>span{display:block;font-size:15px;line-height:1.4}
+.loop{position:absolute;bottom:calc(100% + 5px);right:calc(100% - 16px);width:100%;height:30px;border:5px dashed var(--coral);border-bottom:0;border-radius:18px 18px 0 0}.loop span{position:absolute;bottom:100%;left:0;right:0;padding-bottom:6px;text-align:center;font-style:normal;font-weight:600;font-size:15px;color:var(--coral)}.cap{font-size:15px;max-width:66ch;margin:14px 0 0}
+section{padding-block:clamp(40px,6vw,76px)}section+section{border-top:1px solid var(--rule)}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 56px;margin-top:24px}.two p{margin:0 0 16px;max-width:64ch}.two ul{margin:12px 0 0;padding-left:20px}
+dl{margin:20px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:14px 32px;border-top:1px solid var(--rule);padding-top:22px}dt{font-weight:600}dd{margin:0;color:var(--soft)}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:6px 40px;padding-block:26px;border-bottom:1px solid var(--rule)}.job .when,.job .r{margin:0;color:var(--soft);font-size:16px}.job .r{margin-top:4px}.job div>p{margin:8px 0}.job ul{margin:10px 0 0;padding-left:20px}.job li{margin-bottom:5px}
+summary{cursor:pointer;padding-block:10px;color:var(--link);font-weight:600;width:fit-content}
+.old{list-style:none;padding:0;margin:14px 0 0}.old li{display:flex;flex-wrap:wrap;gap:0 14px;padding-block:6px}.old span{color:var(--soft)}
+.texts{list-style:none;padding:0;margin:20px 0 0}.texts a{display:block;padding:18px 0;border-top:1px solid var(--rule);text-decoration:none;color:inherit}.texts b{display:block;font-size:20px;line-height:1.3;font-weight:600;color:var(--link)}.texts a:hover b{text-decoration:underline}.texts span{color:var(--soft)}
+.end{background:var(--deep);color:var(--signal);border:0!important}.end a{color:#fff;font-size:20px}.end p{max-width:56ch}.end button{font:600 16px "Golos Text",sans-serif;min-height:44px;padding:0 18px;margin-left:12px;border:0;border-radius:4px;background:var(--signal);color:var(--deep);cursor:pointer}
+.art{max-width:760px;margin:auto;padding:clamp(28px,5vw,56px) max(5vw,18px) 72px}.art h1{font-size:clamp(30px,4.6vw,44px)}.art h2{margin:44px 0 14px;font-size:27px}.art h3{margin:30px 0 8px}.art .sum{font-size:20px;color:var(--soft);line-height:1.45;margin:18px 0 32px}.art li{margin-bottom:7px}
+.tag{margin:44px 0 -34px;font-size:15px;font-weight:600;color:var(--soft)}.table,pre{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}td,th{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--rule)}pre{font-size:14px;line-height:1.5;padding:18px;border:1px solid var(--rule)}code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}.mapbox{background:var(--deep);padding:4px 20px 22px;margin:28px 0}
+@media(max-width:700px){.who{flex-direction:column-reverse;align-items:flex-start}.who img{width:150px}.two,.job,dl{grid-template-columns:minmax(0,1fr)}dl{gap:4px}dd{margin-bottom:14px}.wide{display:none}.tall{display:block;max-width:340px;margin-top:24px}.end button{margin:12px 0 0;display:block}nav{gap:0 16px;font-size:16px}nav a.lang{margin-left:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:980px){.flow{display:block;margin-top:32px;padding-left:34px}.flow li{padding:0 0 24px 44px}.flow li:last-child{padding-bottom:0}.flow li::before{top:13px;left:9px;width:8px;height:100%}.loop{bottom:auto;right:auto;top:auto;left:-26px;bottom:calc(100% - 16px);width:22px;height:100%;border:5px dashed var(--coral);border-right:0;border-radius:18px 0 0 18px}.loop span{bottom:auto;top:50%;left:-34px;right:auto;padding:0;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);white-space:nowrap}}
+</style></head><body>
+<header class="top"><div class="in"><nav><a href="index.html">Павел Мальков</a><a href="index.html#about">Обо мне</a><a href="index.html#work">Опыт</a><a href="index.html#texts">Статьи</a><a href="index.html#contact">Контакты</a><a class="lang" lang="en" href="../roles.html">English</a></nav></div></header>
+<main><article class="art"><h1>Семь ролей: кто что проверяет</h1><p class="sum">Какой класс ошибок ловит каждая роль и что она возвращает на доработку.</p><p>Постановка проходит семь гейтов до того, как уйти человеку на согласование. Каждая роль отвечает за свой класс ошибок и имеет право вернуть работу назад, пока её критерии не закрыты.</p>
+<p>Смысл разделения не в имитации команды. Один проход модели по всему сразу даёт средний по больнице текст — без явных провалов и без явной глубины, потому что внимание размазано по десятку разных требований к качеству. Разнесённые роли работают иначе: каждая приходит с одним вопросом и задаёт его до конца.</p>
+<h2>Навигатор</h2>
+<p><strong>Что делает.</strong> Собирает use case: кто действующее лицо, что он хочет получить, при каких условиях начинает и чем заканчивает.</p>
+<p><strong>Что проверяет.</strong> Что задача сформулирована как задача, а не как решение. Что известны границы: где сценарий начинается, где заканчивается, что остаётся снаружи. Что есть основной поток и названы альтернативные.</p>
+<p><strong>Что заворачивает.</strong> Формулировки вида «сделать кнопку», в которых зашито готовое решение и не виден исходный сценарий. Сценарии без явного окончания — их невозможно ни разложить на шаги, ни проверить.</p>
+<p><strong>Вход</strong> — бизнес-требования, заметки со встречи, существующая документация. <strong>Выход</strong> — use case и концепт для согласования с заказчиком.</p>
+<h2>Детализатор</h2>
+<p><strong>Что делает.</strong> Определяет, какие аспекты решения задеты сценарием, и разворачивает use case в соответствующие спецификации. Требования к компоненту — всегда. Требования к UI, к контрактам интеграций, к структуре БД и описание алгоритма — по признаку применимости.</p>
+<p><strong>Что проверяет.</strong> Что признак применимости оценён по каждому аспекту явно, а не пропущен по невнимательности. Что каждый шаг сценария нашёл отражение хотя бы в одном документе и не осталось шагов, описанных словами «и далее система обрабатывает».</p>
+<p><strong>Что заворачивает.</strong> Обратно Навигатору — сценарии, которые при детализации распадаются, потому что за одним use case прячутся два разных. И постановки, где аспект задет, а спецификации по нему нет: отсутствие документа заметить труднее, чем ошибку в нём, поэтому это самая частая дыра.</p>
+<p><strong>Вход</strong> — use case. <strong>Выход</strong> — комплект спецификаций под фактический состав решения.</p>
+<h2>Страж</h2>
+<p><strong>Что делает.</strong> Архитектурное ревью постановки до того, как её увидит архитектор.</p>
+<p><strong>Что проверяет.</strong> Согласованность с принятыми на проекте решениями и ограничениями. Что предлагаемое не противоречит существующим контрактам интеграций. Что у требования есть выполнимая реализация в текущей архитектуре, а не только в вакууме.</p>
+<p><strong>Что заворачивает.</strong> Постановки, которые требуют менять то, что менять не планировалось, и не говорят об этом прямо. Скрытая цена изменения — самое частое, что архитектор возвращает вручную.</p>
+<h2>Бизнес-линза</h2>
+<p><strong>Что делает.</strong> Проверяет, решает ли постановка ту задачу, ради которой затевалась.</p>
+<p><strong>Что проверяет.</strong> Что связь между исходной проблемой и описанным решением прослеживается, а не подразумевается. Что критерии приёмки проверяют результат для пользователя, а не факт того, что код написан.</p>
+<p><strong>Что заворачивает.</strong> Технически безупречные спецификации, из которых невозможно понять, что изменится для того, кто этим пользуется. Это самый частый тип постановки, который проходит все технические гейты и разваливается на демо.</p>
+<h2>Прагматик</h2>
+<p><strong>Что делает.</strong> Оценивает реализуемость в текущих условиях, а не в принципе.</p>
+<p><strong>Что проверяет.</strong> Соразмерность объёма работ ценности результата. Наличие зависимостей от смежных команд, которые в постановке не названы. Что требование можно реализовать в обозримом инкременте, а не только целиком.</p>
+<p><strong>Что заворачивает.</strong> Постановки, у которых нет способа выкатиться частями, когда ценность позволяет резать. И те, где скрытая зависимость обнаруживается только на планировании.</p>
+<h2>Стандарт</h2>
+<p><strong>Что делает.</strong> Финальный гейт качества оформления.</p>
+<p><strong>Что проверяет.</strong> Единообразие формулировок критериев приёмки. Полноту обязательных разделов. Терминологию по глоссарию проекта — одно понятие называется одним словом во всех документах. Проставленные связи: требование — задача, спецификация — смежные спецификации.</p>
+<p><strong>Что заворачивает.</strong> Всё, что не пройдёт формальную проверку у ревьюера, — чтобы человек тратил внимание на смысл, а не на оформление.</p>
+<p>Именно этот гейт обеспечивает трассируемость, на которой позже работает сверка с реализацией. Без проставленных связей замкнуть контур технически невозможно.</p>
+<h2>Эволюция</h2>
+<p><strong>Что делает.</strong> Собирает обратную связь и правит правила остальных шести ролей.</p>
+<p><strong>Что проверяет.</strong> Какие замечания ревьюеры продолжают ставить вручную, несмотря на пройденные гейты. Каждое такое замечание — сигнал, что критерий одной из ролей сформулирован неточно или отсутствует.</p>
+<p><strong>Что меняется.</strong> Правила ролей, а не отдельные постановки. Это единственная роль, которая работает не с документом, а с самим процессом, и она же превращает конвейер из фиксированной конструкции в то, что улучшается от проекта к проекту.</p>
+<h2>Что остаётся за человеком</h2>
+<p>Все семь ролей производят черновик. Ответственность за содержание — на аналитике, и ни один гейт этого не меняет: они снимают механическую часть проверки, а не решение о том, правильная ли постановка.</p>
+<p>Ничего не записывается в рабочие системы без подтверждения: сначала план, что и куда будет записано, затем подтверждение человеком, затем запись одним батчем.</p>
+<p><a href="kontur.html">← Вернуться к описанию сквозного контура</a></p>
+<p>Кейсы описаны обобщённо. Названия систем, сервисов, задач и объектов данных не приводятся; речь о методе, а не о конкретной инсталляции.</p><p style="margin-top:48px"><a href="index.html#texts">← Все статьи</a></p></article></main></body></html>

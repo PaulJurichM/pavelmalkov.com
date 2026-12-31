@@ -4,7 +4,7 @@ RU = dict(
  name="Павел Мальков", role="Solution Architect / системный аналитик",
  lead="Микросервисы, интеграции, проектирование API. ИИ в ежедневной работе аналитика. Больше 10 лет опыта, живу в Грузии, работаю удалённо.",
  desc="Павел Мальков, Solution Architect и системный аналитик: микросервисная архитектура, интеграции, проектирование API.",
- nav=[("#about","Обо мне"),("#work","Опыт"),("#texts","Статьи"),("#contact","Контакты")], other=("en.html","English"),
+ nav=[("#about","Обо мне"),("#work","Опыт"),("#texts","Статьи"),("#contact","Контакты")], other=("en","English"), all="Все статьи",
  h=dict(about="Обо мне",work="Опыт",texts="Статьи и проекты",contact="Написать мне"), more="Что сделано", mapnote="Как макет становится задачами для разработки. Агенты читают, сверяют и готовят черновик, решения остаются за аналитиком.",
  flow=[("Макет","Экраны, поля и заметки дизайнера читаются дословно"),("Анализ","Требования, противоречия, пробелы, крайние случаи"),("Ревью","Независимый агент в роли техлида: реализуемо ли, можно ли оценить"),("Код","Что из этого уже есть в репозитории"),("Методы API","Хватает ли полей: взять готовый, доработать или сделать новый"),("Спецификация","Сценарии, формы, покрытие API, открытые вопросы"),("Задачи","Бэкенд и фронтенд, с критериями и зависимостями")], flowback="на доработку",
  stations=["Постановка","Задачи","Код","Сверка"], back="расхождение возвращается автору",
@@ -25,8 +25,8 @@ EN = dict(
  name="Pavel Malkov", role="Solution Architect / System Analyst",
  lead="Microservices, integrations, API design. AI in the daily analyst workflow. 10+ years of experience, based in Georgia, working remotely.",
  desc="Pavel Malkov, Solution Architect and System Analyst: microservices architecture, system integration, API design.",
- nav=[("#about","About"),("#work","Experience"),("#texts","Writing"),("#contact","Contact")], other=("index.html","Русский"),
- h=dict(about="About",work="Experience",texts="Articles and projects (in Russian)",contact="Get in touch"), more="What I did", mapnote="How a design becomes development tasks. Agents read, check and draft; the analyst makes the decisions.",
+ nav=[("#about","About"),("#work","Experience"),("#texts","Writing"),("#contact","Contact")], other=("ru","Русский"), all="All articles",
+ h=dict(about="About",work="Experience",texts="Articles and projects",contact="Get in touch"), more="What I did", mapnote="How a design becomes development tasks. Agents read, check and draft; the analyst makes the decisions.",
  flow=[("Design","Screens, fields and designer notes are read verbatim"),("Analysis","Requirements, contradictions, gaps, edge cases"),("Review","An independent agent acts as tech lead: is it feasible, can it be estimated"),("Code","What already exists in the repository"),("API methods","Are the fields sufficient: reuse, extend or build new"),("Spec","Use cases, forms, API coverage, open questions"),("Tasks","Backend and frontend, with criteria and dependencies")], flowback="rework",
  stations=["Spec","Tasks","Code","Check"], back="differences go back to the author",
  about=["Solution Architect with a strong System Analysis background, specializing in microservices architecture, system integration and complex domain modeling.",
@@ -42,4 +42,13 @@ EN = dict(
  ("Smart home platform, IoT","Senior System Analyst","February 2024 - August 2024","A single ecosystem of devices and services with external partners.",["Designed the integration architecture with internal systems and partner platforms","Defined data flows and failure handling","Specified contracts and error scenarios for partner onboarding"])],
  earlier=("Earlier",[("TKO-Inform","Senior System Analyst","2023 - 2024"),("ORBL","Senior Analyst","2021 - 2023"),("ICL-KPO VS","Business Analyst","2014 - 2021")]),
  contact="Feel free to drop me a message. I'm always open for a chat and new connections.", copy="Copy address", copied="Copied")
-TEXTS=[("metod","Как проверять API под макет: по полям, а не по названиям"),("kontur","Как замкнуть путь от требования до влитого кода"),("konveyery","Что переносится между проектами, а что остаётся"),("dva-paketa","Где сталкиваются агенты аналитиков и архитектора"),("okupaemost","Методика пилота вместо ощущения «стало быстрее»"),("takemehome","Пет-проект: каталог животных для волонтёров Грузии")]
+# Статьи на главной: (английский адрес, русский адрес, подпись по-английски, подпись по-русски)
+TEXTS = [
+ ("method-exists","metod","How to check an API against a design: by fields, not by names","Как проверять API под макет: по полям, а не по названиям"),
+ ("closed-loop","kontur","How to close the path from a requirement to merged code","Как замкнуть путь от требования до влитого кода"),
+ ("portable-pipelines","konveyery","What moves between projects and what stays","Что переносится между проектами, а что остаётся"),
+ ("two-toolkits","dva-paketa","Where the analysts' agents and the architect's agents collide","Где сталкиваются агенты аналитиков и архитектора"),
+ ("proving-value","okupaemost","A pilot method instead of the feeling that it got faster","Методика пилота вместо ощущения «стало быстрее»"),
+ ("takemehome","takemehome","A pet project on Astro and Supabase, with a workspace for volunteers","Пет-проект: каталог животных для волонтёров Грузии")]
+# Пары страниц, которых нет в списке на главной
+EXTRA = [("roles","roli")]
