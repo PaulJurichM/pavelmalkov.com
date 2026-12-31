@@ -15,7 +15,7 @@ def smap(d):
     C, L = "#ff6f59", "#e6f5c8"; dash = f'fill="none" stroke="{C}" stroke-width="10" stroke-dasharray="20 13"'
     wide = (f'<svg class="map wide" viewBox="-12 0 1124 235" role="img" aria-label="{E_(" - ".join(n))}; {b}"><path d="M70 95H710" stroke="{L}" stroke-width="12"/>'
       f'<path d="M710 95H1030V160Q1030 195 995 195H105Q70 195 70 160V95" {dash}/>' + "".join(lab(x, i) + dot(x, 95, C if i == 3 else L) for i, x in enumerate(xs))
-      + f'<rect x="350" y="176" width="400" height="38" fill="#00463c"/><text class="b" x="550" y="202" text-anchor="middle">{b}</text></svg>')
+      + f'<rect x="285" y="176" width="530" height="38" fill="#00463c"/><text class="b" x="550" y="202" text-anchor="middle">{b}</text></svg>')
     ys = [35, 125, 215, 305]
     tall = (f'<svg class="map tall" viewBox="0 0 340 385" aria-hidden="true"><path d="M100 35V215" stroke="{L}" stroke-width="12"/><path d="M100 215V305H50Q25 305 25 280V60Q25 35 50 35H100" {dash}/>'
       + "".join(dot(100, y, C if i == 3 else L) + f'<text x="134" y="{y+9}">{E_(n[i])}</text>' for i, y in enumerate(ys)) + f'<text class="b" x="8" y="368" style="font-size:18px">{b}</text></svg>')
