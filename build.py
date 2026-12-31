@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Собирает сайт из src/ в docs/ (папку публикует GitHub Pages). Запуск: python3 build.py"""
-import html, os, re, sys, glob
+import html, os, re, sys, glob, shutil
 os.chdir(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, "src")
 from profile_data import RU, EN, TEXTS, MAIL, LINKEDIN
 INDEX = False   # True - разрешить поисковикам показывать сайт
@@ -64,7 +64,7 @@ def read(slug):
     return dict(l.split(": ", 1) for l in h.strip().split("\n")), b
 
 def home(f, d, lang):
-    hero = f'<div class="hero"><h1>{d["name"]}</h1><p class="role">{d["role"]}</p><p class="lead">{d["lead"]}</p>{smap(d)}<p class="cap">{d["mapnote"]}</p></div>'
+    hero = f'<div class="hero"><div class="who"><div><h1>{d["name"]}</h1><p class="role">{d["role"]}</p><p class="lead">{d["lead"]}</p></div><img src="photo.jpg" width="640" height="640" alt="{d["name"]}"></div>{smap(d)}<p class="cap">{d["mapnote"]}</p></div>'
     li = lambda a: "<ul>" + "".join(f"<li>{E_(x)}</li>" for x in a) + "</ul>"; h = d["h"]
     jobs = "".join(f'<article class="job"><div><p class="when">{w}</p></div><div><h3>{t}</h3><p class="r">{r}</p><p>{s}</p><details{" open" if i == 0 else ""}><summary>{d["more"]}</summary>{li(p)}</details></div></article>' for i, (t, r, w, s, p) in enumerate(d["jobs"]))
     main = (f'<section id="about"><div class="in"><h2>{h["about"]}</h2><div class="two"><div>{"".join(f"<p>{p}</p>" for p in d["about"])}</div><div><h3>{d["doing"][0]}</h3>{li(d["doing"][1])}</div></div><dl>{"".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in d["facts"])}</dl></div></section>'
@@ -74,7 +74,7 @@ def home(f, d, lang):
       f'<script>document.getElementById("copy").onclick=e=>navigator.clipboard.writeText("{MAIL}").then(()=>e.target.textContent="{d["copied"]}").catch(()=>{{}})</script>')
     page(f, d, f'{d["name"]} - {d["role"]}', d["desc"], (hero, main), lang, True)
 
-os.makedirs("docs", exist_ok=True); open("docs/.nojekyll", "w").close(); open("docs/CNAME", "w").write(open("src/CNAME").read())
+os.makedirs("docs", exist_ok=True); shutil.copy("src/photo.jpg", "docs/photo.jpg"); open("docs/.nojekyll", "w").close(); open("docs/CNAME", "w").write(open("src/CNAME").read())
 home("index.html", RU, "ru"); home("en.html", EN, "en")
 for p in glob.glob("src/*.md"):
     s = os.path.basename(p)[:-3]; m, b = read(s)
